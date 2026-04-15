@@ -1,0 +1,221 @@
+# Orin Nano Boot Optimization — Project Continuation Guide
+
+## Hardware
+- **Module**: NVIDIA Orin Nano Developer Kit — P3767-0005 (8GB) + P3768 carrier board
+- **Storage**: 1TB NVMe SSD (nvme0n1)  
+- **Current OS**: Ubuntu (JetPack 6 / L4T R36.5) on NVMe, installed by colleague — **working, boots in ~45 sec**
+
+## Ultimate Goal
+**Reduce boot time from ~45 seconds to ~2 seconds** (power-on to application).
+
+## BSP Setup on Host
+- **L4T BSP R36.5 (JetPack 6)** — download from NVIDIA and extract
+- After extraction, the BSP root is at `Linux_for_Tegra/`
+- Setup steps already done on old PC (redo on new PC):
+  ```bash
+  cd Linux_for_Tegra
+  sudo ./apply_binaries.sh
+  # rootfs must be populated (see flash_guide_orin_nano_devkit_nvme.md)
+  ```
+- **Required host packages**: `device-tree-compiler`, `gcc`, `sshpass`, `abootimg`, `nfs-kernel-server`
+- **Board config**: `jetson-orin-nano-devkit.conf` → sources `p3767.conf.common`
+
+## Flash Command (NVMe)
+```bash
+cd Linux_for_Tegra
+sudo bash ./tools/kernel_flash/l4t_initrd_flash.sh \
+  --external-device nvme0n1p1 \
+  -c tools/kernel_flash/flash_l4t_t234_nvme.xml \
+  -p "-c bootloader/generic/cfg/flash_t234_qspi.xml" \
+  --showlogs --network usb0 \
+  jetson-orin-nano-devkit nvme0n1p1
+```
+**The Orin Nano must be in recovery mode** (hold recovery button → power on → release).
+USB connection: host USB-A → devkit micro-USB (recovery port).
+
+## Why We Moved to a Different Computer
+The old host PC had USB data transfer issues — `tegrarcm_v2` would hang during initial USB communication. `lsusb -v` would also hang on the NVIDIA recovery device. This is a host-side USB problem, not a devkit issue.
+
+---
+
+## What's In This Repository
+
+### Documentation
+| File | Description |
+|------|-------------|
+| `boot_sequence_guide_orin_nano_p3767.md` | Full boot sequence guide (BootROM → MB1 → MB2 → UEFI → kernel), annotated with which processor runs each stage and what memory/storage is used |
+| `boot_sequence_guide_jetson_nano_p3450.md` | Boot sequence for original Jetson Nano (reference only) |
+| `flash_guide_orin_nano_devkit_nvme.md` | Step-by-step flash guide for NVMe SSD |
+
+### customize/ — BCT Configuration Workspace
+All MB1-BCT and MB2-BCT device tree source files copied here for editing.
+
+#### File Types
+- **`tegra234-*.dts` / `tegra234-*.dtsi`** — Original source files (editable)
+- **`*-MERGED.dts`** — Single self-contained DTS files (all #includes resolved). These can be directly compiled to DTB with `dtc`. **Best for reading/understanding the full config.**
+- **`*-FULL.dts`** — cpp-only preprocessed reference (has comment headers)
+- **`*-preprocessed.dts`** — Intermediate cpp output (used to generate MERGED)
+- **`output/*.dtb`** — Compiled binary blobs
+- **`build_bct.sh`** — Build script that compiles everything
+
+#### MB1-BCT Files (17 source files in `customize/mb1-bct/`)
+These configure **MB1** (runs on BPMP-FW-Lite processor):
+
+| Source File | Board Config Variable | What It Controls |
+|---|---|---|
+| `tegra234-mb1-bct-misc-p3767-0000.dts` | MISC_CONFIG | **Memory carveouts, log_level, DRAM settings** ← KEY for boot time |
+| `tegra234-mb1-bct-device-p3767-0000.dts` | DEVICE_CONFIG | SDMMC/QSPI boot device params |
+| `tegra234-mb1-bct-pmic-p3767-0000-a02.dts` | PMIC_CONFIG | Power rail sequencing |
+| `tegra234-mb1-bct-prod-p3767-0000.dts` | PROD_CONFIG | Fuse prod overrides |
+| `tegra234-mb1-bct-cprod-p3767-0000.dts` | DEVICEPROD_CONFIG | Customer prod settings |
+| `tegra234-mb1-bct-reset-p3767-0000.dts` | BOOTROM_CONFIG | Reset/bootrom config |
+| `tegra234-mb1-bct-ratchet-p3767-0000.dts` | MINRATCHET_CONFIG | Anti-rollback counters |
+| `tegra234-mb1-bct-gpioint-p3767-0000.dts` | GPIOINT_CONFIG | GPIO interrupt routing |
+| `tegra234-mb1-bct-pinmux-p3767-dp-a03.dtsi` | PINMUX_CONFIG | Pad mux configuration |
+| `tegra234-mb1-bct-padvoltage-p3767-dp-a03.dtsi` | PMC_CONFIG | Pad voltage levels |
+| `tegra234-mb1-bct-uphylane-si.dtsi` | UPHYLANE_CONFIG | UPHY lane mapping (PCIe/USB3) |
+
+Include files (in same directory): `tegra234-mb1-bct-misc-common.dtsi`, `tegra234-mb1-bct-carveout-common.dtsi`, `tegra234-mb1-bct-carveout-l4t.dtsi`, `tegra234-mb1-bct-disable-fsi-carveouts.dtsi`, `tegra234-mb1-bct-device-common.dtsi`, `tegrabl_carveout_id.h`
+
+#### MB2-BCT Files (6 source files in `customize/mb2-bct/`)
+These configure **MB2** (runs on CCPLEX/Denver):
+
+| Source File | Board Config Variable | What It Controls |
+|---|---|---|
+| `tegra234-mb2-bct-misc-p3767-0000.dts` | MB2_BCT | **FW enables, aux processors, watchdog** ← KEY for boot time |
+| `tegra234-mb2-bct-scr-p3767-0000.dts` | SCR_CONFIG | Security config registers, firewall rules (46K lines!) |
+
+Include files: `tegra234-mb2-bct-common.dtsi`, `tegra234-chip.dtsi`, `tegra234-firewall-config-base.dtsi`, `tegra234-mb2-bct-scr-p3701-0000-override.dts`
+
+---
+
+## How to Build BCT Blobs
+
+### Quick way (build script):
+```bash
+cd customize
+./build_bct.sh              # Build all DTBs + regenerate reference files
+./build_bct.sh --preprocess # Only regenerate FULL reference files
+./build_bct.sh --clean      # Remove generated files
+```
+
+### Manual way (your preferred gcc→dtc approach):
+```bash
+# Step 1: Preprocess (resolve #includes) — MUST use -DIN_DTS_CONTEXT (not -D__DTS__)
+gcc -I mb1-bct -E -nostdinc -undef -DIN_DTS_CONTEXT -x assembler-with-cpp \
+    -o preprocessed.dts  mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts
+
+# Step 2: Normalize to clean single-file DTS
+dtc -I dts -O dts -o merged.dts  preprocessed.dts
+
+# Step 3: Compile to DTB blob
+dtc -I dts -O dtb -o output.dtb  merged.dts
+```
+**IMPORTANT**: Use `-DIN_DTS_CONTEXT` not `-D__DTS__`. The NVIDIA header `tegrabl_carveout_id.h` uses `#if !defined(IN_DTS_CONTEXT)` to guard C struct definitions that `dtc` can't parse.
+
+### How tegraflash.py does it internally:
+The exact same two-step process:
+1. `cpp -nostdinc -x assembler-with-cpp -D IN_DTS_CONTEXT -I bootloader/ -I bootloader/generic/BCT/ input.dts output_cpp.dts`
+2. `dtc -I dts -O dtb -o output.dtb output_cpp.dts`
+
+Source: `Linux_for_Tegra/bootloader/tegraflash_impl_t234.py` lines 3787-3825 (`run_cpp_tool` and `run_dtc_tool` methods)
+
+---
+
+## Boot Time Optimization — What We Know So Far
+
+### Where To Copy Modified Files Back to BSP
+After editing files in `customize/`, copy them back to BSP before flashing:
+```bash
+BSP=<path-to>/Linux_for_Tegra
+
+# MB1-BCT: top-level DTS files go to bootloader/generic/BCT/
+cp customize/mb1-bct/tegra234-mb1-bct-*.dts  $BSP/bootloader/generic/BCT/
+cp customize/mb1-bct/tegra234-mb1-bct-*.dtsi $BSP/bootloader/generic/BCT/
+# MB1-BCT: common/include files go to bootloader/
+cp customize/mb1-bct/tegra234-mb1-bct-*-common.dtsi $BSP/bootloader/
+cp customize/mb1-bct/tegra234-mb1-bct-carveout-*.dtsi $BSP/bootloader/
+cp customize/mb1-bct/tegra234-mb1-bct-disable-*.dtsi $BSP/bootloader/
+cp customize/mb1-bct/tegrabl_carveout_id.h $BSP/bootloader/
+
+# MB2-BCT: top-level DTS
+cp customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts $BSP/bootloader/generic/BCT/
+cp customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts  $BSP/bootloader/generic/BCT/
+# MB2-BCT: common/include files
+cp customize/mb2-bct/tegra234-mb2-bct-common.dtsi $BSP/bootloader/
+cp customize/mb2-bct/tegra234-chip.dtsi $BSP/bootloader/
+cp customize/mb2-bct/tegra234-mb2-bct-scr-p3701-0000-override.dts $BSP/bootloader/
+```
+
+### MB1 & MB2 — Closed Source, Config Only
+- MB1 and MB2 **binaries are closed-source** — you CANNOT rebuild them from source
+- You can ONLY configure their behavior via BCT DTS files (what's in this repo)
+- The binaries themselves are: `mb1_t234_prod.bin`, `mb2_t234.bin` in `bootloader/`
+
+### UEFI — Open Source, Fully Buildable
+- UEFI (TianoCore EDK2) **IS open source**: https://github.com/NVIDIA/edk2-nvidia
+- Source: `edk2-nvidia` repo. Contains a `miniUEFI` variant for fast boot
+- Key UEFI config overlay: `Linux_for_Tegra/bootloader/L4TConfiguration.dtbo`
+  - `QuickBootEnabled` = `[00]` (DISABLED by default) — **enable this for faster UEFI**
+  - `DefaultBootPriority` = `"usb,nvme,emmc,sd,ufs"` — **put nvme first**
+
+### Key Parameters for Boot Time Reduction
+
+#### MB1-BCT (in tegra234-mb1-bct-misc-common.dtsi):
+```
+log_level = <4>;   ← set to <0> to disable MB1 UART logging
+```
+There's also a `#ifdef DISABLE_UART_MB1_MB2` guard.
+
+#### MB2-BCT (in tegra234-mb2-bct-common.dtsi):
+```
+enable_combined_uart = <1>;   ← set <0> to skip UART init
+enable_xusb_fw = <1>;         ← set <0> if no USB needed at boot
+enable_pva_fw = <1>;           ← set <0> if no PVA/DLA needed at boot
+enable_eks = <1>;              ← encryption key service, depends on needs
+ccplex_wdt_period = <24>;     ← watchdog timeout
+```
+Aux processors (SPE, SCE, RCE, DCE, APE, FSI) can be disabled via `auxp_controls@N` nodes.
+
+#### UEFI:
+- Enable `QuickBootEnabled` in L4TConfiguration.dtbo
+- Change `DefaultBootPriority` to `"nvme"` only
+- Build miniUEFI variant from edk2-nvidia for minimal UEFI
+
+### Optimization Strategy (Not Yet Implemented)
+1. **Profile first**: Boot the existing system, capture UART log, measure each stage timing
+2. **Quick wins**: Disable UART logging (MB1+MB2), enable QuickBootEnabled, reorder boot priority
+3. **Medium effort**: Disable unused FW (xusb, pva), disable unused aux processors
+4. **Deep**: Build miniUEFI, minimize kernel/initrd
+5. **Measure after each change** to track improvement
+
+---
+
+## BSP File Location Reference (on new computer)
+After downloading and extracting L4T BSP R36.5, the key paths are:
+```
+Linux_for_Tegra/
+├── bootloader/
+│   ├── tegraflash_impl_t234.py        # Flash implementation (has run_cpp_tool, run_dtc_tool)
+│   ├── tegraflash.py                   # Main flash script
+│   ├── generic/BCT/                    # Top-level BCT DTS files
+│   ├── tegra234-mb1-bct-misc-common.dtsi  # MB1 common config (log_level is here!)
+│   ├── tegra234-mb2-bct-common.dtsi       # MB2 common config (FW enables here!)
+│   ├── mb1_t234_prod.bin               # MB1 binary (closed source)
+│   ├── mb2_t234.bin                    # MB2 binary (closed source)
+│   ├── uefi_jetson.bin                 # UEFI binary
+│   └── L4TConfiguration.dtbo          # UEFI config overlay (QuickBootEnabled)
+├── flash.sh                            # Legacy flash script
+├── tools/kernel_flash/
+│   └── l4t_initrd_flash.sh            # NVMe flash script
+├── jetson-orin-nano-devkit.conf        # Board config
+└── p3767.conf.common                   # Module config (lists all BCT file variables)
+```
+
+## .gitignore Recommendation
+```
+customize/output/
+customize/mb1-bct/*-preprocessed.dts
+customize/mb2-bct/*-preprocessed.dts
+```
+The `*-MERGED.dts` and `*-FULL.dts` files ARE worth committing (they're the readable reference).
