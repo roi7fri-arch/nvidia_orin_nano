@@ -1,0 +1,33 @@
+# 0 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-ratchet-p3767-0000.dts"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-ratchet-p3767-0000.dts"
+# 34 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-ratchet-p3767-0000.dts"
+/dts-v1/;
+
+/ {
+    ratchet {
+
+        mb1bct = <1 0>;
+        membct = <2 0>;
+        bpmp_fw_dtb = <3 0>;
+        mb2rf = <4 0>;
+        mb2 = <5 0>;
+
+        mb2_applet = <8 0>;
+        fskp_fw = <9 0>;
+
+
+        spe = <16 0>;
+
+        sce = <19 0>;
+        rce = <20 0>;
+        ape = <21 0>;
+        dce = <22 0>;
+        eks = <23 0>;
+        tos = <24 0>;
+
+        cpubl = <26 0>;
+        cpubl_dtb = <27 0>;
+    };
+};

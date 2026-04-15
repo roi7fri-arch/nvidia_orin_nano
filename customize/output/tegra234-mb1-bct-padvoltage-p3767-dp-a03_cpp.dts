@@ -1,0 +1,40 @@
+# 0 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-padvoltage-p3767-dp-a03.dtsi"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-padvoltage-p3767-dp-a03.dtsi"
+# 35 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-padvoltage-p3767-dp-a03.dtsi"
+/dts-v1/;
+/ {
+ pmc@c360000 {
+  io-pad-defaults {
+   sdmmc1_hv {
+    nvidia,io-pad-init-voltage = <3300000>;
+   };
+
+   eqos {
+    nvidia,io-pad-init-voltage = <1800000>;
+   };
+
+   qspi {
+    nvidia,io-pad-init-voltage = <1800000>;
+   };
+
+   g2 {
+    nvidia,io-pad-init-voltage = <1800000>;
+   };
+
+   ao_hv {
+    nvidia,io-pad-init-voltage = <3300000>;
+   };
+
+   g9 {
+    nvidia,io-pad-init-voltage = <3300000>;
+   };
+
+   ufs {
+    nvidia,io-pad-init-voltage = <1200000>;
+   };
+
+  };
+ };
+};

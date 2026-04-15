@@ -1,0 +1,680 @@
+/dts-v1/;
+
+/ {
+
+	misc {
+		enable_vpr_resize = <0x00>;
+		disable_sc7 = <0x00>;
+		disable_fuse_visibility = <0x00>;
+		disable_mb2_glitch_protection = <0x00>;
+		carveout_alloc_direction = <0x01>;
+		enable_dram_error_injection = <0x00>;
+		enable_nvdec = <0x01>;
+		enable_tsec = <0x00>;
+		disable_l2_tz_encryption_regeneration = <0x00>;
+		disable_vpr_encryption_regeneration = <0x00>;
+		enable_tz_encryption = <0x01>;
+		enable_vpr_encryption = <0x01>;
+		enable_permissive_ccplex_firewalls = <0x00>;
+		axi_ap_virtual_client = <0x01>;
+		uphy_ufs_enable_rate_a = <0x00>;
+		tx_drv_amp_sel7 = <0x11>;
+		tx_drv_post_sel0 = <0x00>;
+		enable_scf_tracker = <0x00>;
+		disable_scpm_reset = <0x00>;
+		disable_pod_reset = <0x00>;
+		keep_xusb_pd_up = <0x01>;
+		enable_nsdram_encryption = <0x01>;
+		enable_blanket_nsdram_carveout = <0x01>;
+		enable_4pin_ram_code = <0x01>;
+
+		carveout {
+
+			aux_info@3U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x800000>;
+				alignment = <0x00 0x800000>;
+			};
+
+			aux_info@5U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x100000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@7U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x400000>;
+				alignment = <0x00 0x400000>;
+			};
+
+			aux_info@8U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x100000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@10U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@12U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x100000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@15U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x100000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@17U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x100000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@19U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x280000>;
+				alignment = <0x00 0x10000>;
+			};
+
+			aux_info@20U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x2000000>;
+				alignment = <0x00 0x2000000>;
+			};
+
+			aux_info@24U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x2000000>;
+				alignment = <0x00 0x2000000>;
+			};
+
+			aux_info@56U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x800000>;
+				alignment = <0x00 0x200000>;
+			};
+
+			aux_info@26U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@28U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x2000000>;
+				alignment = <0x00 0x2000000>;
+			};
+
+			aux_info@29U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@31U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@33U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x400000>;
+				alignment = <0x00 0x200000>;
+			};
+
+			aux_info@35U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x1000000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@36U {
+				pref_base = <0x00 0x60000000>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@37U {
+				pref_base = <0x00 0x60000000>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@41U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@43U {
+				pref_base = <0x00 0xbe000000>;
+				size = <0x00 0x4000000>;
+				alignment = <0x00 0x200000>;
+			};
+
+			aux_info@66U {
+				pref_base = <0x00 0xa0000000>;
+				size = <0x00 0x800000>;
+				alignment = <0x00 0x800000>;
+			};
+
+			aux_info@46U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x20000000>;
+				alignment = <0x00 0x20000000>;
+			};
+
+			aux_info@49U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x10000>;
+				alignment = <0x00 0x10000>;
+			};
+
+			aux_info@50U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x200000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@52U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@9U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x100000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@34U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x10000>;
+				alignment = <0x00 0x10000>;
+			};
+
+			aux_info@39U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x2200000>;
+				alignment = <0x00 0x10000>;
+			};
+
+			aux_info@42U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x100000>;
+				alignment = <0x00 0x100000>;
+			};
+
+			aux_info@44U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+
+			aux_info@47U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x400000>;
+				alignment = <0x00 0x200000>;
+			};
+
+			aux_info@48U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x20000>;
+				alignment = <0x00 0x10000>;
+			};
+
+			aux_info@69U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x20000>;
+				alignment = <0x00 0x10000>;
+			};
+
+			aux_info@72U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x200000>;
+				alignment = <0x00 0x10000>;
+			};
+
+			aux_info@68U {
+				pref_base = <0x00 0x00>;
+				size = <0x00 0x00>;
+				alignment = <0x00 0x00>;
+			};
+		};
+
+		cpu {
+			ccplex_platform_features = <0x00 0x00>;
+			cmu_misc_ctrl = <0x00>;
+			min_adc_fuse_rev = <0x01>;
+			cpu_vmon = <0x87f001>;
+			num_clusters_2core_pair_lockstep = <0x00>;
+			num_clusters_1core_pair_lockstep = <0x00>;
+
+			cluster_misc_ctrl@0 {
+				value = <0x90>;
+			};
+
+			cluster_misc_ctrl@1 {
+				value = <0x90>;
+			};
+
+			cluster_misc_ctrl@2 {
+				value = <0x90>;
+			};
+
+			pllx_data {
+				pllx_refclk_khz = <0x9600>;
+				dsu_hpll_base = <0x40203401>;
+				dsu_hpll_misc_0 = <0x40480000>;
+				dsu_hpll_misc_1 = <0x00>;
+				dsu_hpll_misc_2 = <0x1f720f05>;
+				dsu_hpll_misc_3 = <0x04>;
+				dsu_hpll_misc_4 = <0x5cb0000>;
+				dsu_hpll_misc_5 = <0x00>;
+				dsu_hpll_misc_7 = <0x00>;
+				cpu_hpll_base = <0x40203401>;
+				cpu_hpll_misc_0 = <0x40480000>;
+				cpu_hpll_misc_1 = <0x00>;
+				cpu_hpll_misc_2 = <0x1f720f05>;
+				cpu_hpll_misc_3 = <0x04>;
+				cpu_hpll_misc_4 = <0x5cb0000>;
+				cpu_hpll_misc_5 = <0x00>;
+				cpu_hpll_misc_7 = <0x00>;
+			};
+
+			nafll_data@0 {
+				dsu_nafll_skp_coeff = <0xff2f0000>;
+				dsu_nafll_skp_ctrl = <0x25>;
+				dsu_nafll_coeff = <0xd9010003>;
+				dsu_nafll_cfg1 = <0x10>;
+				dsu_nafll_cfg2 = <0x30a0c0d>;
+				dsu_nafll_cfg3 = <0x00>;
+				dsu_nafll_ctrl1 = <0x0c>;
+				dsu_nafll_ctrl2 = <0xf250000>;
+				cpu_nafll_skp_coeff = <0xff2f0000>;
+				cpu_nafll_skp_ctrl = <0x25>;
+				cpu_nafll_coeff = <0xd9010003>;
+				cpu_nafll_cfg1 = <0x10>;
+				cpu_nafll_cfg2 = <0x30a0c0d>;
+				cpu_nafll_cfg3 = <0x00>;
+				cpu_nafll_ctrl1 = <0x0c>;
+				cpu_nafll_ctrl2 = <0xf250000>;
+			};
+
+			nafll_data@1 {
+				dsu_nafll_skp_coeff = <0xff2f0000>;
+				dsu_nafll_skp_ctrl = <0x25>;
+				dsu_nafll_coeff = <0xd9010003>;
+				dsu_nafll_cfg1 = <0x10>;
+				dsu_nafll_cfg2 = <0x30a0c0d>;
+				dsu_nafll_cfg3 = <0x00>;
+				dsu_nafll_ctrl1 = <0x0c>;
+				dsu_nafll_ctrl2 = <0xf250000>;
+				cpu_nafll_skp_coeff = <0xff2f0000>;
+				cpu_nafll_skp_ctrl = <0x25>;
+				cpu_nafll_coeff = <0xd9010003>;
+				cpu_nafll_cfg1 = <0x10>;
+				cpu_nafll_cfg2 = <0x30a0c0d>;
+				cpu_nafll_cfg3 = <0x00>;
+				cpu_nafll_ctrl1 = <0x0c>;
+				cpu_nafll_ctrl2 = <0xf250000>;
+			};
+
+			nafll_data@2 {
+				dsu_nafll_skp_coeff = <0xff2f0000>;
+				dsu_nafll_skp_ctrl = <0x25>;
+				dsu_nafll_coeff = <0xd9010003>;
+				dsu_nafll_cfg1 = <0x10>;
+				dsu_nafll_cfg2 = <0x30a0c0d>;
+				dsu_nafll_cfg3 = <0x00>;
+				dsu_nafll_ctrl1 = <0x0c>;
+				dsu_nafll_ctrl2 = <0xf250000>;
+				cpu_nafll_skp_coeff = <0xff2f0000>;
+				cpu_nafll_skp_ctrl = <0x25>;
+				cpu_nafll_coeff = <0xd9010003>;
+				cpu_nafll_cfg1 = <0x10>;
+				cpu_nafll_cfg2 = <0x30a0c0d>;
+				cpu_nafll_cfg3 = <0x00>;
+				cpu_nafll_ctrl1 = <0x0c>;
+				cpu_nafll_ctrl2 = <0xf250000>;
+			};
+
+			clock_sel_data {
+				cpu_burst_policy = <0x0f>;
+				dsu_burst_policy = <0x0f>;
+			};
+
+			avfs_data {
+				avfs_refclk_khz = <0x9600>;
+				cpu_lut_sw_freq_req = <0x4ec>;
+				dsu_lut_sw_freq_req = <0x4ec>;
+
+				scratch_freq_defaults@0 {
+					value = <0x9d>;
+				};
+
+				scratch_freq_defaults@1 {
+					value = <0x9d>;
+				};
+
+				scratch_freq_defaults@2 {
+					value = <0x9d>;
+				};
+			};
+		};
+
+		clock {
+			bpmp_cpu_nic_clk_divisor = <0x00>;
+			bpmp_apb_clk_divisor = <0x00>;
+			axi_cbb_clk_divisor = <0x00>;
+			tz_se_clk_divisor = <0x01>;
+			aon_apb_clk_divisor = <0x00>;
+			switch_cbb_clk_plc2 = <0x01>;
+			switch_bpmp_clk_nafll = <0x01>;
+			switch_scfclk_to_pllhub = <0x00>;
+			bpmp_vmon_enable = <0x00>;
+
+			bpmp_nafll {
+				coeff_mdiv = <0x03>;
+				coeff_pdev = <0x01>;
+				coeff_fll_frug_fast = <0x0d>;
+				coeff_fll_frug_main = <0x09>;
+				cfg2_fll_init = <0x0d>;
+				cfg2_fll_ctrl_ldmem = <0x0c>;
+				cfg2_fll_switch_ldmem = <0x0a>;
+				lut_sw_freq_req_sw_override_ndiv = <0x03>;
+				lut_sw_freq_req_ndiv = <0x20>;
+				cfg1_vfgain = <0x00>;
+			};
+		};
+
+		debug {
+			uart_instance = <0x02>;
+			wdt_period_secs = <0x00>;
+			log_level = <0x04>;
+			uart8_usb_port_sel = <0x00>;
+			usb2_nvjtag = <0x00>;
+			swd_usb_port_sel = <0x00>;
+			switch_bootchain = <0x00>;
+			reset_to_recovery = <0x01>;
+			enable_wdt = <0x00>;
+			disable_wdt_globally = <0x00>;
+		};
+
+		fmon {
+			osc_threshold_low = <0x30e>;
+			osc_threshold_high = <0x375>;
+			pmc_threshold_low = <0x51b>;
+			pmc_threshold_high = <0x6ff>;
+			fsi_threshold_low = <0x25d>;
+			fsi_threshold_high = <0x29d>;
+		};
+
+		vmon {
+			vrefo_calib_override = <0x00>;
+			vrefo_min_rev_threshold = <0x01>;
+			vrefo_calib_val = <0x00>;
+			min_adc_fuse_rev = <0x01>;
+
+			vdd_soc {
+
+				soc_vmon_config@0 {
+					sku_info = <0x00>;
+					vmin_threshold = <0x1a>;
+					vmax_threshold = <0x76>;
+				};
+
+				soc_vmon_config@1 {
+					sku_info = <0x90>;
+					vmin_threshold = <0x1d>;
+					vmax_threshold = <0x69>;
+				};
+
+				soc_vmon_config@2 {
+					sku_info = <0x97>;
+					vmin_threshold = <0x1d>;
+					vmax_threshold = <0x69>;
+				};
+
+				soc_vmon_config@3 {
+					sku_info = <0xd0>;
+					vmin_threshold = <0x17>;
+					vmax_threshold = <0x76>;
+				};
+
+				soc_vmon_config@4 {
+					sku_info = <0xd3>;
+					vmin_threshold = <0x1a>;
+					vmax_threshold = <0x76>;
+				};
+
+				soc_vmon_config@5 {
+					sku_info = <0x92>;
+					vmin_threshold = <0x1d>;
+					vmax_threshold = <0x69>;
+				};
+
+				soc_vmon_config@6 {
+					sku_info = <0xd2>;
+					vmin_threshold = <0x17>;
+					vmax_threshold = <0x76>;
+				};
+
+				soc_vmon_config@7 {
+					sku_info = <0xd4>;
+					vmin_threshold = <0x1a>;
+					vmax_threshold = <0x76>;
+				};
+
+				soc_vmon_config@8 {
+					sku_info = <0xd5>;
+					vmin_threshold = <0x1a>;
+					vmax_threshold = <0x76>;
+				};
+
+				soc_vmon_config@9 {
+					sku_info = <0xd6>;
+					vmin_threshold = <0x1a>;
+					vmax_threshold = <0x76>;
+				};
+
+				soc_vmon_config@10 {
+					sku_info = <0x94>;
+					vmin_threshold = <0x1d>;
+					vmax_threshold = <0x69>;
+				};
+
+				soc_vmon_config@11 {
+					sku_info = <0x96>;
+					vmin_threshold = <0x39>;
+					vmax_threshold = <0x75>;
+				};
+			};
+
+			vdd_cpu {
+
+				cpu_vmon_config@0 {
+					sku_info = <0x00>;
+					vmin_threshold = <0x15>;
+					vmax_threshold = <0x7b>;
+				};
+
+				cpu_vmon_config@1 {
+					sku_info = <0x90>;
+					vmin_threshold = <0x17>;
+					vmax_threshold = <0x6d>;
+				};
+
+				cpu_vmon_config@2 {
+					sku_info = <0x97>;
+					vmin_threshold = <0x17>;
+					vmax_threshold = <0x6d>;
+				};
+
+				cpu_vmon_config@3 {
+					sku_info = <0xd0>;
+					vmin_threshold = <0x14>;
+					vmax_threshold = <0x7b>;
+				};
+
+				cpu_vmon_config@4 {
+					sku_info = <0xd3>;
+					vmin_threshold = <0x15>;
+					vmax_threshold = <0x7b>;
+				};
+
+				cpu_vmon_config@5 {
+					sku_info = <0x92>;
+					vmin_threshold = <0x17>;
+					vmax_threshold = <0x6d>;
+				};
+
+				cpu_vmon_config@6 {
+					sku_info = <0xd2>;
+					vmin_threshold = <0x14>;
+					vmax_threshold = <0x7b>;
+				};
+
+				cpu_vmon_config@7 {
+					sku_info = <0xd4>;
+					vmin_threshold = <0x15>;
+					vmax_threshold = <0x7b>;
+				};
+
+				cpu_vmon_config@8 {
+					sku_info = <0xd5>;
+					vmin_threshold = <0x15>;
+					vmax_threshold = <0x7b>;
+				};
+
+				cpu_vmon_config@9 {
+					sku_info = <0xd6>;
+					vmin_threshold = <0x15>;
+					vmax_threshold = <0x7b>;
+				};
+
+				cpu_vmon_config@10 {
+					sku_info = <0x94>;
+					vmin_threshold = <0x17>;
+					vmax_threshold = <0x6d>;
+				};
+
+				cpu_vmon_config@11 {
+					sku_info = <0x96>;
+					vmin_threshold = <0x39>;
+					vmax_threshold = <0x75>;
+				};
+			};
+		};
+
+		soctherm {
+			max_chip_limit = <0x69>;
+			min_chip_limit = <0xffffffe4>;
+
+			bjt_offsets {
+
+				bjt_config@0 {
+					sku_info = <0x00>;
+					bjt25 = <0x00>;
+					bjt26 = <0x00>;
+					bjt27 = <0x00>;
+					bjt28 = <0x00>;
+					bjt29 = <0x00>;
+					bjt30 = <0x00>;
+				};
+			};
+		};
+
+		ecid {
+			ecid_0 = <0x00>;
+			ecid_1 = <0x00>;
+			ecid_2 = <0x00>;
+			ecid_3 = <0x00>;
+		};
+
+		mbwt_settings {
+			ape = <0x00>;
+			axiap = <0x00>;
+			nvdec_rd = <0x00>;
+			nvdec_wr = <0x00>;
+			nvjpg = <0x00>;
+			nvjpg1 = <0x00>;
+			xusb_d_rd = <0x00>;
+			xusb_d_wr = <0x00>;
+			xusb_h_rd = <0x00>;
+			xusb_h_wr = <0x00>;
+			dram_freq_mhz = <0x00>;
+
+			data@0 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@1 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@2 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@3 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@4 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@5 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@6 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@7 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@8 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+
+			data@9 {
+				target_util = <0x00>;
+				hub_grant_dec = <0x00>;
+			};
+		};
+
+		display {
+			pmc_2sor0_force_internal = <0x00>;
+			pmc_2sor1_force_internal = <0x00>;
+			pmc_2sor_vpr_secure_mode = <0x00>;
+			pmc_2sor_clk_ctrl_owner = <0x00>;
+			pmc_2disp_pnl_rd_ctrl_owner = <0x00>;
+			pmc_2disp_pnl_ctrl_owner = <0x00>;
+			pmc_2disp_dsi_pad_ctrl_owner = <0x00>;
+		};
+	};
+};

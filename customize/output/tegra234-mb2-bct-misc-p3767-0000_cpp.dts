@@ -1,0 +1,1030 @@
+# 0 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts"
+/dts-v1/;
+
+# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-common.dtsi" 1
+# 13 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-common.dtsi"
+/ {
+    mb2-misc {
+        disable_cpu_l2ecc = <0>;
+        enable_combined_uart = <1>;
+        spe_uart_instance = <2>;
+        enable_xusb_fw = <1>;
+        enable_uefi_mm = <0>;
+        enable_eks = <1>;
+        hwcrc_default_enable = <0>;
+        disable_snor_provisioning = <1>;
+        snor_provisioning_dev_only = <0>;
+        enable_hv_load = <0>;
+        enable_pvit = <0>;
+        enable_sc7_dram_auth = <0>;
+        enable_pva_fw = <1>;
+        cpubl_auth_key_delegation_enable = <0>;
+        cpubl_auth_key_pcp_hash = <0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0>;
+        enable_fsi_reset_path = <0>;
+        cpubl_enc_key = <0 0 0 0 0 0 0 0>;
+        fuse_reserved_odm0 = <0>;
+        backup_gpt_offset = <4>;
+
+        ccplex_wdt_period=<24>;
+
+        mss_perf {
+            mss_pm_disable = <0>;
+            mss_pm_secure = <0>;
+            emc_pm_gather_adr_filter_override = <0>;
+            emc_pm_gather_cgid_filter_override = <0>;
+            global_hwpm_disable = <0>;
+            mc_stat_control_emc_gather_override = <0>;
+        };
+
+        eeprom {
+            cvm_eeprom_i2c_instance = <0>;
+            cvm_eeprom_i2c_slave_address = <0xa0>;
+            cvm_eeprom_read_size = <0x100>;
+            cvb_eeprom_i2c_instance = <0x0>;
+            cvb_eeprom_i2c_slave_address = <0xac>;
+            cvb_eeprom_read_size = <0x100>;
+        };
+
+        fsi_vmon_data {
+           fsi_vmon {
+                fsi_vmon_config@0 {
+                    sku_info = <0x0>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@1 {
+                    sku_info = <0x90>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@2 {
+                    sku_info = <0x97>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@3 {
+                    sku_info = <0xD0>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@4 {
+                    sku_info = <0xD3>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@5 {
+                    sku_info = <0x92>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@6 {
+                    sku_info = <0xD2>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@7 {
+                    sku_info = <0xD4>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@8 {
+                    sku_info = <0xD5>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@9 {
+                    sku_info = <0xD6>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@10 {
+                    sku_info = <0x94>;
+                    fsi_vmin_threshold = <0x39>;
+                    fsi_vmax_threshold = <0x57>;
+                };
+                fsi_vmon_config@11 {
+                    sku_info = <0x96>;
+                    fsi_vmin_threshold = <0x35>;
+                    fsi_vmax_threshold = <0x78>;
+                };
+           };
+        };
+
+        clocks {
+            aon_cpu_nic_clk_divisor = <0>;
+            pllaon_data {
+               divm = <0>;
+               divn = <0>;
+               divp = <0>;
+               divn_frac = <0>;
+            };
+        };
+
+        coresight {
+            cfg_cbdcr_swd_jtag_cfg = <0>;
+            cfg_cbdcr_swd_port_sel = <0>;
+            cfg_cbdcr_swddfd_nvdbgsel_en = <1>;
+        };
+
+
+        auxp_controls@0 {
+            enable_init = <1>;
+            enable_fw_load = <1>;
+            enable_unhalt = <1>;
+        };
+
+        auxp_controls@1 {
+            enable_init = <0>;
+            enable_fw_load = <0>;
+            enable_unhalt = <0>;
+        };
+
+        auxp_controls@2 {
+            enable_init = <1>;
+            enable_fw_load = <1>;
+            enable_unhalt = <1>;
+        };
+
+        auxp_controls@3 {
+            enable_init = <1>;
+            enable_fw_load = <1>;
+            enable_unhalt = <1>;
+            reset_vector = <0x40000000>;
+        };
+
+        auxp_controls@4 {
+            enable_init = <1>;
+            enable_fw_load = <1>;
+            enable_unhalt = <0>;
+        };
+
+        auxp_controls@5 {
+            enable_init = <0>;
+            enable_fw_load = <0>;
+            enable_unhalt = <0>;
+        };
+
+        auxp_ast_config@0 {
+
+
+            streamid-0 = <0x16>;
+            streamid-1 = <0x1>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x8>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x0>;
+
+                carveout = <0x10>;
+                va = <0x00000000 0x40078000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@1 {
+
+
+            streamid-0 = <0x16>;
+            streamid-1 = <0x1>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x8>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+
+                enable = <0x0>;
+
+                carveout = <0x10>;
+                va = <0x00000000 0x40078000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@2 {
+
+
+            streamid-0 = <0x1f>;
+            streamid-1 = <0x0>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x9>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x0>;
+
+                carveout = <0x19>;
+                va = <0x00000000 0x40072000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@2 {
+
+                enable = <0x0>;
+
+                carveout = <0x31>;
+                va = <0x00000000 0x70200000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@3 {
+
+
+            streamid-0 = <0x1f>;
+            streamid-1 = <0x0>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x9>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+
+                enable = <0x0>;
+
+                carveout = <0x19>;
+                va = <0x00000000 0x40072000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@2 {
+
+                enable = <0x0>;
+
+                carveout = <0x31>;
+                va = <0x00000000 0x70200000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@4 {
+
+
+            streamid-0 = <0xA>;
+            streamid-1 = <0x16>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x11>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x1>;
+
+                carveout = <0xd>;
+                va = <0x00000000 0x4007c000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+
+                size = <0x0>;
+            };
+            ast_region@2 {
+                enable = <0x1>;
+
+                carveout = <0x18>;
+                va = <0x00000000 0x78000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@3 {
+
+                enable = <0x0>;
+
+                carveout = <0x1a>;
+
+                va = <0x00000000 0x72100000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@5 {
+
+
+            streamid-0 = <0xA>;
+            streamid-1 = <0x16>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x11>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x1>;
+
+                carveout = <0xd>;
+                va = <0x00000000 0x4007c000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@2 {
+                enable = <0x1>;
+
+                carveout = <0x18>;
+                va = <0x00000000 0x78000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@3 {
+
+                enable = <0x0>;
+
+                carveout = <0x1a>;
+
+                va = <0x00000000 0x72100000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@6 {
+
+
+            streamid-0 = <0x8>;
+            streamid-1 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x14>;
+                va = <0x00000000 0x40000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x1>;
+
+                carveout = <0xb>;
+                va = <0x00000000 0x82000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@4 {
+                enable = <0x1>;
+
+                carveout = <0x2A>;
+                va = <0x00000000 0x82300000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@7 {
+
+
+            streamid-0 = <0x8>;
+            streamid-1 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x14>;
+                va = <0x00000000 0x40000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x1>;
+
+                carveout = <0xb>;
+                va = <0x00000000 0x82000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@4 {
+                enable = <0x1>;
+
+                carveout = <0x2A>;
+                va = <0x00000000 0x82300000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x100000>;
+            };
+        };
+
+        auxp_ast_config@8 {
+
+
+            streamid-0 = <0x2>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x7>;
+                va = <0x00000000 0x80000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x7>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+
+                enable = <0x0>;
+
+                carveout = <0xa>;
+
+                va = <0x00000000 0xc0000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0xa>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@2 {
+
+                enable = <0x1>;
+
+                carveout = <0x0>;
+
+                va = <0x00000000 0x40000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0x40000000>;
+                size = <0x20000000>;
+            };
+        };
+
+        auxp_ast_config@9 {
+
+
+            streamid-0 = <0x2>;
+            streamid-1 = <0x28>;
+            streamid-2 = <0x29>;
+            streamid-3 = <0x2c>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x1>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x0>;
+                va = <0x0 0x0>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0x0>;
+                size = <0x80000000>;
+            };
+            ast_region@1 {
+                enable = <0x1>;
+
+                carveout = <0x0>;
+                va = <0x0 0x80000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0x80000000>;
+                size = <0x80000000>;
+            };
+            ast_region@2 {
+
+                enable = <0x0>;
+
+                carveout = <0xa>;
+                va = <0x00000004 0xc0000000>;
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0xa>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@10 {
+
+
+            streamid-0 = <0x7f>;
+            streamid-1 = <0x0>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x0>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x1d>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x0>;
+                carveout = <0x0>;
+                va = <0x0000000f 0xffffffff>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x431>;
+            };
+            ast_region@2 {
+                enable = <0x1>;
+
+                carveout = <0x31>;
+                va = <0x00000000 0x60000000>;
+
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@11 {
+
+
+            streamid-0 = <0x7f>;
+            streamid-1 = <0x0>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x0>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x1d>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x0>;
+                carveout = <0x0>;
+                va = <0x0000000f 0xffffffff>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x431>;
+            };
+            ast_region@2 {
+                enable = <0x1>;
+
+                carveout = <0x31>;
+                va = <0x00000000 0x60000000>;
+
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@12 {
+
+
+            streamid-0 = <0x7f>;
+            streamid-1 = <0x0>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x0>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x1d>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x0>;
+                carveout = <0x0>;
+                va = <0x0000000f 0xffffffff>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x431>;
+            };
+            ast_region@2 {
+                enable = <0x1>;
+
+                carveout = <0x31>;
+                va = <0x00000000 0x60000000>;
+
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@13 {
+
+
+            streamid-0 = <0x7f>;
+            streamid-1 = <0x0>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x0>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x1d>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x0>;
+                carveout = <0x0>;
+                va = <0x0000000f 0xffffffff>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x431>;
+            };
+            ast_region@2 {
+                enable = <0x1>;
+
+                carveout = <0x31>;
+                va = <0x00000000 0x60000000>;
+
+                physical = <0x1>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+        };
+
+        auxp_ast_config@14 {
+
+
+            streamid-0 = <0x7f>;
+            streamid-1 = <0x0>;
+            streamid-2 = <0x0>;
+            default_carveout_id = <0x0>;
+            default_snoop = <0x0>;
+            matcherrctrl = <0x0>;
+
+
+            ast_region@0 {
+                enable = <0x1>;
+
+                carveout = <0x1d>;
+                va = <0x00000000 0x70000000>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x0>;
+            };
+            ast_region@1 {
+                enable = <0x0>;
+                carveout = <0x0>;
+                va = <0x0000000f 0xffffffff>;
+                physical = <0x0>;
+
+                vm_index = <0x0>;
+                aperture_id = <0x0>;
+                snoop = <0x0>;
+                pa = <0xffffffff>;
+                size = <0x431>;
+            };
+        };
+
+        cbb_amap@0 {
+                base_32b = <0x00000000 0x38000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000024 0x40000000>;
+                size_64b = <0x00000003 0x00000000>;
+        };
+        cbb_amap@1 {
+                base_32b = <0x00000000 0x30000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000020 0x80000000>;
+                size_64b = <0x00000000 0x40000000>;
+        };
+        cbb_amap@2 {
+                base_32b = <0x00000000 0x32000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000020 0xc0000000>;
+                size_64b = <0x00000000 0x40000000>;
+        };
+        cbb_amap@3 {
+                base_32b = <0x00000000 0x34000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000021 0x00000000>;
+                size_64b = <0x00000000 0x40000000>;
+        };
+        cbb_amap@4 {
+                base_32b = <0x00000000 0x36000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000021 0x40000000>;
+                size_64b = <0x00000003 0x00000000>;
+        };
+        cbb_amap@5 {
+                base_32b = <0x00000000 0x3a000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000027 0x40000000>;
+                size_64b = <0x00000004 0x00000000>;
+        };
+        cbb_amap@6 {
+                base_32b = <0x00000000 0x3c000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x0000002b 0x40000000>;
+                size_64b = <0x00000003 0x00000000>;
+        };
+        cbb_amap@7 {
+                base_32b = <0x00000000 0x3e000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x0000002e 0x40000000>;
+                size_64b = <0x00000004 0x00000000>;
+        };
+        cbb_amap@8 {
+                base_32b = <0x00000000 0x2a000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000032 0x40000000>;
+                size_64b = <0x00000003 0x00000000>;
+        };
+        cbb_amap@9 {
+                base_32b = <0x00000000 0x2c000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000035 0x40000000>;
+                size_64b = <0x00000003 0x00000000>;
+        };
+        cbb_amap@10 {
+                base_32b = <0x00000000 0x2e000000>;
+                size_32b = <0x00000000 0x02000000>;
+                base_64b = <0x00000038 0x40000000>;
+                size_64b = <0x00000003 0x00000000>;
+        };
+    };
+};
+# 4 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts" 2
+
+/ {
+ mb2-misc {
+  eeprom {
+   cvm_eeprom_i2c_instance = <0>;
+   cvm_eeprom_i2c_slave_address = <0xa0>;
+   cvm_eeprom_read_size = <0x100>;
+   cvb_eeprom_i2c_instance = <0x0>;
+   cvb_eeprom_i2c_slave_address = <0xae>;
+   cvb_eeprom_read_size = <0x100>;
+  };
+ };
+};

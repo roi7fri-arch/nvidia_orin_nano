@@ -1,0 +1,15 @@
+# 0 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-uphylane-si.dtsi"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-uphylane-si.dtsi"
+/dts-v1/;
+
+
+/ {
+    uphy-lane {
+            lane-owner-map = <0 4 1>,
+                             <0 5 1>,
+                             <0 6 1>,
+                             <0 7 1>;
+    };
+};

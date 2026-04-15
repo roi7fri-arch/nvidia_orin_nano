@@ -1,0 +1,9 @@
+# Step 1: gcc preprocess (resolve #includes)
+gcc -I mb1-bct -E -nostdinc -undef -DIN_DTS_CONTEXT -x assembler-with-cpp \
+    -o preprocessed.dts  input.dts
+
+# Step 2: dtc normalize (clean DTS, no preprocessor artifacts)
+dtc -I dts -O dts -o merged.dts  preprocessed.dts
+
+# Step 3: recompile to DTB (proves it's self-contained)
+dtc -I dts -O dtb -o output.dtb  merged.dts

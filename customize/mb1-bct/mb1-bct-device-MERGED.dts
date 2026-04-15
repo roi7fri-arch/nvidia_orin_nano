@@ -1,0 +1,47 @@
+/dts-v1/;
+
+/ {
+
+	device {
+
+		qspiflash@0 {
+			clock-source-id = <0x05>;
+			clock-source-frequency = <0xbebc1ff>;
+			interface-frequency = <0x5f5e0ff>;
+			enable-ddr-mode;
+			maximum-bus-width = <0x02>;
+			fifo-access-mode = <0x01>;
+			read-dummy-cycle = <0x08>;
+			trimmer1-val = <0x00>;
+			trimmer2-val = <0x04>;
+		};
+
+		sdmmc@3 {
+			clock-source-id = <0x08>;
+			clock-source-frequency = <0xbebc200>;
+			best-mode = <0x03>;
+			pd-offset = <0x00>;
+			pu-offset = <0x00>;
+			enable-strobe-hs400;
+			dqs-trim-hs400 = <0x28>;
+			init-type = <0x00>;
+		};
+
+		ufs@0 {
+			max-hs-mode = <0x04>;
+			max-pwm-mode = <0x04>;
+			max-active-lanes = <0x02>;
+			page-align-size = <0x1000>;
+			enable-hs-mode;
+			enable-hs-rate-b = <0x01>;
+			init-state = <0x00>;
+			ufsdev-ref-clk = <0x00>;
+		};
+
+		sd@0 {
+			cd_gpio_pin = <0x00>;
+			cd_gpio_polarity = <0x00>;
+			en_vdd_sd_gpio = <0x00>;
+		};
+	};
+};

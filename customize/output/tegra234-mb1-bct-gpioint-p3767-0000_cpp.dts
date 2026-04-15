@@ -1,0 +1,274 @@
+# 0 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-gpioint-p3767-0000.dts"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-gpioint-p3767-0000.dts"
+
+
+
+
+
+/dts-v1/;
+
+/ {
+    gpio-intmap {
+        major = <1>;
+        minor = <0>;
+        port@A {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@B {
+            pin-0-int-line = <0>;
+        };
+        port@C {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@D {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+        };
+        port@E {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@F {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+        };
+        port@G {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@H {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@I {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+        };
+        port@J {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+        };
+        port@K {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@L {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+        };
+        port@M {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@N {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@P {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@Q {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@R {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+        };
+        port@X {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@Y {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@Z {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@AC {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@AD {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+        };
+        port@AE {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+        };
+        port@AF {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+        };
+        port@AG {
+            pin-0-int-line = <0>;
+            pin-1-int-line = <0>;
+            pin-2-int-line = <0>;
+            pin-3-int-line = <0>;
+            pin-4-int-line = <0>;
+            pin-5-int-line = <0>;
+            pin-6-int-line = <0>;
+            pin-7-int-line = <0>;
+        };
+        port@AA {
+            pin-0-int-line = <4>;
+            pin-1-int-line = <4>;
+            pin-2-int-line = <4>;
+            pin-3-int-line = <4>;
+            pin-4-int-line = <4>;
+            pin-5-int-line = <4>;
+            pin-6-int-line = <4>;
+            pin-7-int-line = <4>;
+        };
+        port@BB {
+            pin-0-int-line = <4>;
+            pin-1-int-line = <4>;
+            pin-2-int-line = <4>;
+            pin-3-int-line = <4>;
+        };
+        port@CC {
+            pin-0-int-line = <4>;
+            pin-1-int-line = <4>;
+            pin-2-int-line = <4>;
+            pin-3-int-line = <4>;
+            pin-4-int-line = <4>;
+            pin-5-int-line = <4>;
+            pin-6-int-line = <4>;
+            pin-7-int-line = <4>;
+        };
+        port@DD {
+            pin-0-int-line = <4>;
+            pin-1-int-line = <4>;
+            pin-2-int-line = <4>;
+        };
+        port@EE {
+            pin-0-int-line = <4>;
+            pin-1-int-line = <4>;
+            pin-3-int-line = <4>;
+            pin-4-int-line = <4>;
+            pin-5-int-line = <4>;
+            pin-6-int-line = <4>;
+            pin-7-int-line = <4>;
+         };
+       port@GG {
+             pin-0-int-line = <4>;
+        };
+    };
+};
