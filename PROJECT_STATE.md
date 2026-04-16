@@ -182,12 +182,48 @@ Aux processors (SPE, SCE, RCE, DCE, APE, FSI) can be disabled via `auxp_controls
 - Change `DefaultBootPriority` to `"nvme"` only
 - Build miniUEFI variant from edk2-nvidia for minimal UEFI
 
-### Optimization Strategy (Not Yet Implemented)
-1. **Profile first**: Boot the existing system, capture UART log, measure each stage timing
-2. **Quick wins**: Disable UART logging (MB1+MB2), enable QuickBootEnabled, reorder boot priority
-3. **Medium effort**: Disable unused FW (xusb, pva), disable unused aux processors
-4. **Deep**: Build miniUEFI, minimize kernel/initrd
-5. **Measure after each change** to track improvement
+### Optimization Strategy — CHOSEN APPROACH: UEFI Kernel Trampoline
+
+**Decision**: Replace the full UEFI + L4TLauncher boot path with a **custom minimal UEFI application** 
+that acts as a **kernel trampoline** — it receives the MB2 handoff (UEFI protocol), then immediately 
+loads the Linux kernel + DTB from a known QSPI/GPT partition and jumps to the kernel entry point.
+
+MB2 is closed-source and **requires** a valid UEFI PE/COFF binary in the `cpu-bootloader` partition. 
+We cannot bypass UEFI entirely, but we can replace `uefi_jetson.bin` with a minimal EFI app that:
+1. Takes the UEFI handoff from MB2 (HOB list, boot services)
+2. Reads kernel Image + DTB from dedicated partitions (no filesystem mount needed)
+3. Sets up ARM64 boot requirements (MMU state, device tree pointer, kernel args)
+4. Jumps directly to the kernel entry point
+5. Skips everything else: no display init, no USB enum, no boot menu, no ExtLinux parsing
+
+#### Boot Log Profiling — DONE ✅
+UART boot log captured (`boot_log.txt`). Full analysis in `boot_time_analysis.md`.
+Stage navigation guide in `boot_log_guide.md`.
+
+**Measured boot time: ~24 seconds** (power-on to login prompt)
+
+| Stage | Duration | % | Optimization |
+|-------|----------|---|-------------|
+| MB1 | 2.0s | 8% | Disable UART log, reduce carveouts |
+| MB2 | 1.5s | 6% | Disable unused FW (DCE, APE, XUSB, PVA, RCE) |
+| BL31 + OP-TEE | 0.5s | 2% | Fixed (required) |
+| UEFI + L4TLauncher | **4.5s** | **19%** | **→ Replace with kernel trampoline** |
+| Kernel (to rootfs) | **10.3s** | **43%** | Minimal kernel, built-in PCIe/NVMe, no initrd |
+| systemd → login | 4.9s | 20% | Minimal rootfs, simple init |
+
+#### Implementation Phases
+1. **Quick BCT wins** — Disable unused MB2 FW, disable UART logging
+2. **Build kernel trampoline UEFI app** — Custom EFI app replacing full UEFI
+3. **Kernel-in-partition** — Store kernel + DTB in QSPI/GPT partitions
+4. **Minimal kernel** — Built-in PCIe/NVMe/ext4, no initrd, strip unused drivers
+5. **Minimal rootfs** — Replace Ubuntu + systemd with minimal init
+
+#### UART Console Setup
+- **Cable**: FTDI C232HD-DDHSP-0 (3.3V TTL USB cable)
+- **Header**: J14 on P3768 carrier board
+- **Wiring**: Black=GND→Pin1, Red=RX→Pin2(board TX), Yellow=TX→Pin3(board RX)
+- **Baud**: 115200
+- **Host credentials**: ubuntu / ubuntu
 
 ---
 
