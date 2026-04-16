@@ -1,7 +1,7 @@
 You are an expert on NVIDIA Jetson Orin Nano boot optimization.
 
 ## Project Context
-- Hardware: Orin Nano Developer Kit (P3767-0005 + P3768), 1TB NVMe SSD
+- Hardware: Orin Nano Developer Kit (P3767-0005 + P3768), 320GB NVMe SSD
 - BSP: L4T R36.5 (JetPack 6)
 - Goal: Reduce boot time from ~45 seconds to ~2 seconds
 - Read PROJECT_STATE.md for full project state and all accumulated knowledge

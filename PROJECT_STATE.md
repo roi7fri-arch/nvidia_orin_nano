@@ -2,7 +2,7 @@
 
 ## Hardware
 - **Module**: NVIDIA Orin Nano Developer Kit — P3767-0005 (8GB) + P3768 carrier board
-- **Storage**: 1TB NVMe SSD (nvme0n1)  
+- **Storage**: 320GB NVMe SSD (nvme0n1)  
 - **Current OS**: Ubuntu (JetPack 6 / L4T R36.5) on NVMe, installed by colleague — **working, boots in ~45 sec**
 
 ## Ultimate Goal

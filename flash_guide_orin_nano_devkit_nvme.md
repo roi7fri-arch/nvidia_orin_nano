@@ -1,7 +1,7 @@
 # Orin Nano Developer Kit — Flash JetPack 6 to NVMe SSD (Command Line)
 
 > **Device**: Orin Nano Developer Kit (P3767 module + P3768 carrier)
-> **Target**: 1 TB NVMe SSD
+> **Target**: 320 GB NVMe SSD
 > **Host**: Ubuntu 22.04 x86_64
 > **Method**: Manual L4T `flash.sh` (command line)
 
@@ -150,7 +150,7 @@ sudo ./flash.sh jetson-orin-nano-devkit nvme0n1p1
 | Action | Target Storage | Description |
 |--------|---------------|-------------|
 | Flash bootloader (QSPI) | On-module 64 MB QSPI-NOR flash | BCT, MB1, MB2, UEFI, firmware — everything from your boot sequence guide |
-| Flash rootfs (NVMe) | 1 TB NVMe SSD | Root filesystem, kernel, DTB, initrd, extlinux.conf |
+| Flash rootfs (NVMe) | 320 GB NVMe SSD | Root filesystem, kernel, DTB, initrd, extlinux.conf |
 
 ### Expected Output
 
