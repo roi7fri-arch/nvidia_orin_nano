@@ -9,8 +9,8 @@
         disable_mb2_glitch_protection = <0>;
         carveout_alloc_direction = <1>;
         enable_dram_error_injection = <0>;
-        enable_nvdec = <1>;
-        enable_tsec = <1>;
+        enable_nvdec = <0>;
+        enable_tsec = <0>;
         disable_l2_tz_encryption_regeneration = <0>;
         disable_vpr_encryption_regeneration = <0>;
         enable_tz_encryption = <1>;
@@ -180,11 +180,7 @@
         debug {
             uart_instance = <2>;
             wdt_period_secs = <0>;
-#ifdef DISABLE_UART_MB1_MB2
             log_level = <0>;
-#else
-            log_level = <4>;
-#endif
             uart8_usb_port_sel = <0>;
             usb2_nvjtag = <0>;
             swd_usb_port_sel = <0>;

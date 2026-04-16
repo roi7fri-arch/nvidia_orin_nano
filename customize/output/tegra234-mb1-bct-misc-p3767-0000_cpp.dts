@@ -1,15 +1,15 @@
-# 0 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts"
+# 0 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts"
 # 0 "<built-in>"
 # 0 "<command-line>"
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts"
-# 31 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts"
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts"
+# 31 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts"
 /dts-v1/;
 
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegrabl_carveout_id.h" 1
-# 34 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts" 2
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-common.dtsi" 1
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegrabl_carveout_id.h" 1
+# 34 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts" 2
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-common.dtsi" 1
 
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-carveout-common.dtsi" 1
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-carveout-common.dtsi" 1
 
 
 / {
@@ -155,7 +155,7 @@
   };
  };
 };
-# 3 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-common.dtsi" 2
+# 3 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-common.dtsi" 2
 
 / {
     misc {
@@ -165,8 +165,8 @@
         disable_mb2_glitch_protection = <0>;
         carveout_alloc_direction = <1>;
         enable_dram_error_injection = <0>;
-        enable_nvdec = <1>;
-        enable_tsec = <1>;
+        enable_nvdec = <0>;
+        enable_tsec = <0>;
         disable_l2_tz_encryption_regeneration = <0>;
         disable_vpr_encryption_regeneration = <0>;
         enable_tz_encryption = <1>;
@@ -336,11 +336,7 @@
         debug {
             uart_instance = <2>;
             wdt_period_secs = <0>;
-
-
-
-            log_level = <4>;
-
+            log_level = <0>;
             uart8_usb_port_sel = <0>;
             usb2_nvjtag = <0>;
             swd_usb_port_sel = <0>;
@@ -506,7 +502,7 @@
                     bjt29 = <0>;
                     bjt30 = <0>;
                 };
-# 438 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-common.dtsi"
+# 434 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-common.dtsi"
             };
         };
 
@@ -585,8 +581,8 @@
         };
     };
 };
-# 35 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts" 2
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-carveout-l4t.dtsi" 1
+# 35 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts" 2
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-carveout-l4t.dtsi" 1
 / {
  misc {
   carveout {
@@ -638,9 +634,9 @@
   };
  };
 };
-# 36 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts" 2
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-disable-fsi-carveouts.dtsi" 1
-# 15 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-disable-fsi-carveouts.dtsi"
+# 36 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts" 2
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-disable-fsi-carveouts.dtsi" 1
+# 15 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-disable-fsi-carveouts.dtsi"
 / {
  misc {
   carveout {
@@ -671,7 +667,7 @@
   };
  };
 };
-# 37 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts" 2
+# 37 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb1-bct/tegra234-mb1-bct-misc-p3767-0000.dts" 2
 
 / {
  misc {

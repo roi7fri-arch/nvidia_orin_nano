@@ -1,0 +1,10 @@
+// /** @file
+// Minimal kernel trampoline for fast boot.
+//
+// SPDX-FileCopyrightText: Copyright (c) 2024 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+//
+// **/
+
+#string STR_MODULE_ABSTRACT             #language en-US "Minimal kernel trampoline for fast boot"
+#string STR_MODULE_DESCRIPTION          #language en-US "Reads kernel and DTB from QSPI partitions and boots directly"

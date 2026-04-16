@@ -1,17 +1,17 @@
-# 0 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts"
+# 0 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts"
 # 0 "<built-in>"
 # 0 "<command-line>"
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts"
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts"
 /dts-v1/;
 
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-common.dtsi" 1
-# 13 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-common.dtsi"
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-common.dtsi" 1
+# 13 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-common.dtsi"
 / {
     mb2-misc {
         disable_cpu_l2ecc = <0>;
         enable_combined_uart = <1>;
         spe_uart_instance = <2>;
-        enable_xusb_fw = <1>;
+        enable_xusb_fw = <0>;
         enable_uefi_mm = <0>;
         enable_eks = <1>;
         hwcrc_default_enable = <0>;
@@ -20,7 +20,7 @@
         enable_hv_load = <0>;
         enable_pvit = <0>;
         enable_sc7_dram_auth = <0>;
-        enable_pva_fw = <1>;
+        enable_pva_fw = <0>;
         cpubl_auth_key_delegation_enable = <0>;
         cpubl_auth_key_pcp_hash = <0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0>;
         enable_fsi_reset_path = <0>;
@@ -143,21 +143,21 @@
         };
 
         auxp_controls@2 {
-            enable_init = <1>;
-            enable_fw_load = <1>;
-            enable_unhalt = <1>;
+            enable_init = <0>;
+            enable_fw_load = <0>;
+            enable_unhalt = <0>;
         };
 
         auxp_controls@3 {
-            enable_init = <1>;
-            enable_fw_load = <1>;
-            enable_unhalt = <1>;
+            enable_init = <0>;
+            enable_fw_load = <0>;
+            enable_unhalt = <0>;
             reset_vector = <0x40000000>;
         };
 
         auxp_controls@4 {
-            enable_init = <1>;
-            enable_fw_load = <1>;
+            enable_init = <0>;
+            enable_fw_load = <0>;
             enable_unhalt = <0>;
         };
 
@@ -1014,7 +1014,7 @@
         };
     };
 };
-# 4 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts" 2
+# 4 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-misc-p3767-0000.dts" 2
 
 / {
  mb2-misc {

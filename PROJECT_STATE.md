@@ -213,10 +213,57 @@ Stage navigation guide in `boot_log_guide.md`.
 
 #### Implementation Phases
 1. **Quick BCT wins** — Disable unused MB2 FW, disable UART logging
-2. **Build kernel trampoline UEFI app** — Custom EFI app replacing full UEFI
+2. **Build kernel trampoline UEFI app** — ✅ **DONE** — Custom EFI app replacing L4TLauncher
 3. **Kernel-in-partition** — Store kernel + DTB in QSPI/GPT partitions
 4. **Minimal kernel** — Built-in PCIe/NVMe/ext4, no initrd, strip unused drivers
 5. **Minimal rootfs** — Replace Ubuntu + systemd with minimal init
+
+#### Phase 2 Results — Kernel Trampoline UEFI App ✅
+**Status**: Built and compiled successfully. Ready for flash testing.
+
+**What was built**:
+- **KernelTrampoline.efi** (36KB) replaces **L4TLauncher.efi** (108KB) — 3x smaller
+- Minimal UEFI image with stripped defconfig: **2.8MB** (down from 3.2MB stock)
+- Build time: 28 seconds (incremental)
+
+**How it works**:
+1. Gets A/B boot chain from `BootChainFwCurrent` / `BootChainOsCurrent` UEFI variables
+2. Finds `kernel` and `kernel-dtb` GPT partitions via PartitionInfo protocol (supports A_kernel/B_kernel naming)
+3. Reads Android-style boot image header → allocates exact size → reads kernel
+4. Reads DTB partition, validates FDT header, installs as system config table (4x expanded for overlays)
+5. Calls `AndroidBootImgBoot()` which decompresses kernel, sets up ARM64 boot, jumps to entry point
+6. **Skipped**: GRUB, extlinux parsing, rootfs validation, encryption, secure boot, boot menu
+
+**What's stripped from UEFI** (via minimal defconfig):
+- No Xavier SOC support, no networking stack, no display init, no USB enumeration
+- No eMMC/SD/UFS/SATA drivers, no TPM, no SMBIOS, no RTC, no fastboot
+- Note: Kconfig auto-dependencies still pull in some extras (USB, networking, shell) — needs FDF surgery for further reduction
+
+**Source files** (in workspace):
+- `customize/uefi-build/KernelTrampoline/KernelTrampoline.c` — main app
+- `customize/uefi-build/KernelTrampoline/KernelTrampoline.inf` — build config
+- `customize/uefi-build/KernelTrampoline/KernelTrampoline.uni` — strings
+
+**Build location**: `/build/nvidia-uefi/` (edkrepo combo `uefi-202405.3`, tag `r36.4.4`)
+
+**Build command**:
+```bash
+cd /build/nvidia-uefi
+sg docker -c "docker run -it --rm -w '\$(pwd)' -v '\${HOME}':'\${HOME}' \
+  -e EDK2_DOCKER_USER_HOME='\${HOME}' -v '/build':'/build' \
+  'ghcr.io/tianocore/containers/ubuntu-22-dev:latest' \
+  bash -c 'source venv/bin/activate && pip install \"setuptools<81\" -q && \
+  edk2-nvidia/Platform/NVIDIA/Jetson/build.sh --skip-env-setup'"
+```
+
+**Files modified in edk2-nvidia** (relative to `/build/nvidia-uefi/edk2-nvidia/`):
+- `Silicon/NVIDIA/Application/KernelTrampoline/` — new app (3 files)
+- `Platform/NVIDIA/Jetson/Jetson.defconfig` — replaced with minimal config
+- `Platform/NVIDIA/Jetson/PlatformBuild.py` — `GetBootAppName()` → `KernelTrampoline.efi`
+- `Platform/NVIDIA/NVIDIA.common.dsc.inc` — added KernelTrampoline.inf
+- `Platform/NVIDIA/NVIDIA.fvmain.fdf.inc` — added INF to FV
+
+**Next step**: Flash `uefi_Jetson_RELEASE.bin` to device QSPI and measure boot time via UART
 
 #### UART Console Setup
 - **Cable**: FTDI C232HD-DDHSP-0 (3.3V TTL USB cable)

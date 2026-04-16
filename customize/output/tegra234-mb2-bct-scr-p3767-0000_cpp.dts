@@ -1,12 +1,12 @@
-# 0 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts"
+# 0 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts"
 # 0 "<built-in>"
 # 0 "<command-line>"
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts"
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts"
 /dts-v1/;
 
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-chip.dtsi" 1
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-firewall-config-base.dtsi" 1
-# 13 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-firewall-config-base.dtsi"
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-chip.dtsi" 1
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-firewall-config-base.dtsi" 1
+# 13 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-firewall-config-base.dtsi"
 / {
     tfc {
 
@@ -40242,15 +40242,15 @@
         };
     };
 };
-# 2 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-chip.dtsi" 2
+# 2 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-chip.dtsi" 2
 
 / {
     tfc {
     };
 };
-# 4 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts" 2
-# 1 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3701-0000-override.dts" 1
-# 14 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3701-0000-override.dts"
+# 4 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts" 2
+# 1 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3701-0000-override.dts" 1
+# 14 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3701-0000-override.dts"
 / {
     tfc {
         reg@401 {
@@ -40289,7 +40289,7 @@
         };
     };
 };
-# 5 "/media/roifr/482a837d-d424-44cd-9783-464d9403e86e/vs_code_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts" 2
+# 5 "/home/roifr/vs_workspace/nvidia_orin_nano/customize/mb2-bct/tegra234-mb2-bct-scr-p3767-0000.dts" 2
 
 / {
     tfc {

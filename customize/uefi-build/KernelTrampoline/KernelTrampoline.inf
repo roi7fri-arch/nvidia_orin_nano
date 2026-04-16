@@ -1,0 +1,50 @@
+## @file
+#  Minimal kernel trampoline for fast boot.
+#
+# SPDX-FileCopyrightText: Copyright (c) 2024 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+##
+
+[Defines]
+  INF_VERSION                    = 0x0001001b
+  BASE_NAME                      = KernelTrampoline
+  FILE_GUID                      = a1b2c3d4-e5f6-7890-abcd-ef0123456789
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = KernelTrampoline
+  MODULE_UNI_FILE                = KernelTrampoline.uni
+
+[Sources]
+  KernelTrampoline.c
+
+[Packages]
+  EmbeddedPkg/EmbeddedPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  ShellPkg/ShellPkg.dec
+  Silicon/NVIDIA/NVIDIA.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiApplicationEntryPoint
+  BaseMemoryLib
+  DebugLib
+  DevicePathLib
+  UefiLib
+  HandleParsingLib
+  PrintLib
+  UefiRuntimeServicesTableLib
+  AndroidBootImgLib
+  MemoryAllocationLib
+  FdtLib
+
+[Guids]
+  gNVIDIAPublicVariableGuid
+  gFdtTableGuid
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiPartitionInfoProtocolGuid
+  gAndroidBootImgProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiDiskIoProtocolGuid
